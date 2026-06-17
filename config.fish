@@ -35,3 +35,21 @@ if status is-interactive
 end
 
 abbr -a -- c 'clear'
+
+kubectl completion fish | source
+
+if status is-interactive
+    # Check if the actual fisher file exists on disk
+    if not test -f ~/.config/fish/functions/fisher.fish
+        echo "Fisher not found. Bootstrapping..."
+        
+        # Ensure the functions directory exists
+        mkdir -p ~/.config/fish/functions
+        
+        # Download fisher directly to the functions folder so it persists
+        curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish -o ~/.config/fish/functions/fisher.fish
+        
+        # Explicitly install the plugin
+        fisher install danhper/fish-ssh-agent
+    end
+end
